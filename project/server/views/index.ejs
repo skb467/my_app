@@ -1,0 +1,28 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <%- include('./layout/nav')%>
+            <div class="container">
+                <div class="container text-center mt-5">
+                    <div class="row">
+                        <div class="col">
+                            <h4 class="mb-4">total number of products : <%= product.length %>
+                            </h4>
+                            <a href="/admin/products" class="btn btn-primary">Product Listing Page</a>
+                        </div>
+                        <div class="col">
+                            <h4 class="mb-4">total number of categories : <%= category.length %>
+                            </h4>
+                            <a href="/admin/categories" class="btn btn-primary">Category Listing Page</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <%- include('./layout/foot')%>

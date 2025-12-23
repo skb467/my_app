@@ -1,0 +1,23 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <%- include('./layout/nav')%>
+        <div class="container">
+            <h1 class="text-center">Add Category</h1>
+            <form action="/admin/categories/create" method="POST">
+                <div class="mb-3">
+                    <label for="categoryname" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="categoryname" name="name">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+        </div>
+
+
+        <%- include('./layout/foot')%>

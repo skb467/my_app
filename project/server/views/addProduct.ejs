@@ -1,0 +1,45 @@
+<%- include('./layout/head')%>
+
+    <title>
+        <%= title%>
+    </title>
+    </head>
+
+    <body>
+        <%- include('./layout/nav')%>
+        <div class="container">
+            <h1 class="text-center">Add Product</h1>
+            <form action="/admin/products/create" method="POST" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="productname" class="form-label">Name</label>
+                    <input type="text" class="form-control" id="productname" name="name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productcategory" class="form-label">Category</label>
+                    <select id="productcategory" name="category" class="form-select">
+                        <% category.map(item => { %>
+                            <option value="<%= item.name %>">
+                                <%= item.name %>
+                            </option>
+                            <% }) %>
+                    </select>
+                </div>
+
+
+                <div class="mb-3">
+                    <label for="productdescription" class="form-label">Description</label>
+                    <input type="text" class="form-control" id="productdescription" name="description">
+                </div>
+
+                <div class="mb-3">
+                    <label for="productimage" class="form-label">Upload Image</label>
+                    <input type="file" class="form-control" id="productimage" name="image">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add</button>
+            </form>
+        </div>
+
+
+        <%- include('./layout/foot')%>

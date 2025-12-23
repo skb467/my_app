@@ -1,0 +1,54 @@
+<%- include('./layout/head')%>
+
+    <title><%= title%></title>
+    </head>
+
+    <body>
+        <%- include('./layout/nav')%>
+        <div class="container">
+
+            <h1 class="text-center">Add Category</h1>
+
+            <a href="/admin/categories/addcategory" class="btn btn-info">Add Category</a>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th scope="col">object id</th>
+                        <th scope="col">name</th>
+                        <th colspan="2">Action</th>
+                    </tr>
+                </thead>
+                <% if (data.length > 0) { %>
+                <tbody>
+                <% data.map((item, index)=> {%>
+                        <tr>
+                            <th scope="row">
+                                <%= index + 1 %>
+                            </th>
+                            <td>
+                                <%= String(item._id).slice(-4)%>
+                            </td>
+                            <td>
+                                <%= item.name%>
+                            </td>
+                            <td><a href="/admin/categories/editcategory/<%=item._id%>" class="btn btn-info">Edit</a></td>
+                            <td><a href="/admin/categories/deletecategory/<%=item._id%>" class="btn btn-danger">Delete</a></td>
+                        </tr>
+
+                        <%})%>
+                    </tbody>
+                    <% } else { %>
+    <tbody>
+      <tr>
+        <td colspan="7" class="text-center text-muted">No category found</td>
+      </tr>
+    </tbody>
+  <% } %>
+
+
+            </table>
+        </div>
+
+
+        <%- include('./layout/foot')%>
